@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MaT-AI | {{ title }}</title>
+</head>
+<body>
+    <h1>MaT-AI</h1>
+    <h2>{{ title }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Customer</button>
+    </form>
+
+    <a href="{% url 'customer_list' %}">Back to Customers</a>
+</body>
+</html>
