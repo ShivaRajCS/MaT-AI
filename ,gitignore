@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Database
+*.sqlite3
+*.db
+
+# User uploads and private documents
+media/
+private_data/
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.dwg
+*.dxf
+
+# Development
+.vscode/
+.idea/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
