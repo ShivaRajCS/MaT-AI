@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Database
+*.sqlite3
+*.db
+
+# Private company information
+media/
+private_data/
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.dwg
+*.dxf
+
+# Development
+.vscode/
+.idea/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
