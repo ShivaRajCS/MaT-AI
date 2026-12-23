@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaT-AI | Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #202b3c;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 235px;
+            background: #172b4d;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: #b7c7dc;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dce6f2;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #29466f;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            margin: 0 0 7px;
+            font-size: 27px;
+        }
+
+        .muted {
+            color: #758195;
+            font-size: 14px;
+        }
+
+        .logout {
+            background: #172b4d;
+            color: white;
+            border: 0;
+            padding: 10px 17px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card, .panel {
+            background: white;
+            border-radius: 10px;
+            padding: 23px;
+            box-shadow: 0 2px 10px rgba(20, 40, 70, 0.05);
+        }
+
+        .card p {
+            color: #758195;
+            margin: 0 0 15px;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #172b4d;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px 10px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 14px;
+        }
+
+        th {
+            color: #758195;
+        }
+
+        .status {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .action {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 16px;
+            border-radius: 6px;
+            background: #1765c0;
+            color: white;
+            text-decoration: none;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .module {
+            background: white;
+            padding: 20px;
+            border-radius: 9px;
+            border: 1px solid #e6eaf0;
+        }
+
+        .module h3 {
+            margin-top: 0;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 170px;
+            }
+
+            .cards, .modules {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .cards, .modules {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">MaT-AI</div>
+        <div class="tagline">MATERIAL TRACKING & INTELLIGENCE</div>
+
+        <a href="/" class="active">Dashboard</a>
+        <a href="{% url 'customer_list' %}">Customers</a>
+        <a href="/admin/">Administration</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <div class="muted">
+                    Welcome, {{ request.user.username }}
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="logout" type="submit">Logout</button>
+            </form>
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Customers</p>
+                <div class="number">{{ total_customers }}</div>
+            </div>
+
+            <div class="card">
+                <p>Active Customers</p>
+                <div class="number">{{ active_customers }}</div>
+            </div>
+
+            <div class="card">
+                <p>Inactive Customers</p>
+                <div class="number">{{ inactive_customers }}</div>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Recently Added Customers</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Code</th>
+                        <th>Customer Name</th>
+                        <th>City</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for customer in recent_customers %}
+                    <tr>
+                        <td>{{ customer.customer_code }}</td>
+                        <td>{{ customer.customer_name }}</td>
+                        <td>{{ customer.city|default:"-" }}</td>
+                        <td>
+                            {% if customer.is_active %}
+                                <span class="status">Active</span>
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No customers registered yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <a href="{% url 'customer_list' %}" class="action">
+                Manage Customers
+            </a>
+        </section>
+
+        <section class="modules">
+            <div class="module">
+                <h3>Projects</h3>
+                <p class="muted">Customer project tracking</p>
+                <p>Coming next</p>
+            </div>
+
+            <div class="module">
+                <h3>Materials</h3>
+                <p class="muted">Material status and quantities</p>
+                <p>Coming next</p>
+            </div>
+
+            <div class="module">
+                <h3>Dispatch</h3>
+                <p class="muted">Dispatch and delivery tracking</p>
+                <p>Coming next</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+</body>
+</html>
