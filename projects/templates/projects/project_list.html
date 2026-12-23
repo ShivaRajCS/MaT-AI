@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | MaT-AI</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #253047;
+        }
+        .sidebar {
+            position: fixed;
+            width: 230px;
+            height: 100vh;
+            background: #17243a;
+            color: white;
+            padding: 28px 18px;
+        }
+        .brand { font-size: 25px; font-weight: bold; margin-bottom: 38px; }
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 7px;
+            margin: 7px 0;
+        }
+        .sidebar a.active, .sidebar a:hover { background: #2d405e; color: white; }
+        .main { margin-left: 230px; padding: 35px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; }
+        h1 { margin: 0 0 8px; }
+        .muted { color: #778196; }
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 28px;
+            box-shadow: 0 3px 15px #17243a0d;
+        }
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+        input {
+            padding: 11px 13px;
+            border: 1px solid #d8deea;
+            border-radius: 7px;
+            min-width: 250px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 11px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .primary { background: #2563eb; color: white; }
+        .secondary { background: #e8eef9; color: #24416e; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+        th { color: #68758b; background: #f8f9fc; }
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #e8eef9;
+            color: #24416e;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .empty { text-align: center; padding: 35px; color: #778196; }
+        @media(max-width: 750px) {
+            .sidebar { position: static; width: 100%; height: auto; }
+            .main { margin-left: 0; padding: 18px; }
+            .panel { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">MaT-AI</div>
+    <a href="/">Dashboard</a>
+    <a href="/customers/">Customers</a>
+    <a href="/projects/" class="active">Projects</a>
+    <a href="/admin/">Administration</a>
+</aside>
+
+<main class="main">
+    <div class="topbar">
+        <div>
+            <h1>Projects</h1>
+            <p class="muted">Manage customer projects and their progress.</p>
+        </div>
+        <span class="muted">Welcome, {{ request.user.username }}</span>
+    </div>
+
+    <section class="panel">
+        <div class="actions">
+            <form method="get">
+                <input type="text" name="search" value="{{ search }}"
+                       placeholder="Search code, project or customer">
+                <button class="btn secondary" type="submit">Search</button>
+            </form>
+
+            <a class="btn primary" href="{% url 'project_create' %}">
+                + Add Project
+            </a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Project Code</th>
+                    <th>Project Name</th>
+                    <th>Customer</th>
+                    <th>PO Number</th>
+                    <th>Status</th>
+                    <th>Target Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for project in projects %}
+                <tr>
+                    <td><strong>{{ project.project_code }}</strong></td>
+                    <td>{{ project.project_name }}</td>
+                    <td>{{ project.customer.customer_name }}</td>
+                    <td>{{ project.po_number|default:"—" }}</td>
+                    <td><span class="status">{{ project.get_status_display }}</span></td>
+                    <td>{{ project.target_completion_date|date:"d M Y"|default:"—" }}</td>
+                    <td>
+                        <a class="btn secondary"
+                           href="{% url 'project_update' project.pk %}">Edit</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty">
+                        No projects found. Add your first project.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

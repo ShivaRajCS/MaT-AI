@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | MaT-AI</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f3f5f9;
+            font-family: Arial, sans-serif;
+            color: #253047;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #17243a0d;
+        }
+        h1 { margin-top: 0; }
+        .muted { color: #778196; margin-bottom: 28px; }
+        .field { margin-bottom: 18px; }
+        label { display: block; font-weight: bold; margin-bottom: 7px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d8deea;
+            border-radius: 7px;
+            font: inherit;
+        }
+        input[type="checkbox"] { width: auto; }
+        .helptext { display: block; color: #778196; margin-top: 5px; }
+        .errorlist { color: #c62828; }
+        button, .back {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button { background: #2563eb; color: white; }
+        .back { background: #e8eef9; color: #24416e; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>{{ title }}</h1>
+    <p class="muted">Enter the project information below.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="field">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}
+                <small class="helptext">{{ field.help_text }}</small>
+            {% endif %}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            {{ form.non_field_errors }}
+        {% endif %}
+
+        <div class="buttons">
+            <button type="submit">Save Project</button>
+            <a class="back" href="{% url 'project_list' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
