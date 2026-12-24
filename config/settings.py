@@ -45,7 +45,7 @@ INSTALLED_APPS = [
     "customers.apps.CustomersConfig",
     "projects",
     "dashboard",
-    
+    "materials",    
 ]
 
 MIDDLEWARE = [
