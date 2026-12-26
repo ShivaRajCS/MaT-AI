@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaT-AI | Material Dispatch History</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #263238;
+        }
+        .header {
+            background: #172b4d;
+            color: white;
+            padding: 20px 30px;
+        }
+        .container { padding: 30px; }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+        .card p { color: #64748b; margin-bottom: 8px; }
+        .card h2 { margin: 0; }
+        .table-wrap {
+            background: white;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th { background: #edf2f7; }
+        a { color: #1769aa; }
+        .empty { text-align: center; padding: 25px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>MaT-AI | Material Dispatch History</h2>
+</div>
+
+<div class="container">
+
+    <h2>{{ material.material_code }} - {{ material.description }}</h2>
+
+    <p>
+        Project: {{ material.project.project_code }} |
+        Customer: {{ material.project.customer.customer_name }}
+    </p>
+
+    <div class="summary">
+        <div class="card">
+            <p>Ordered Quantity</p>
+            <h2>{{ material.ordered_quantity }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Completed Quantity</p>
+            <h2>{{ material.completed_quantity }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Dispatched Quantity</p>
+            <h2>{{ material.dispatched_quantity }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Ready Quantity</p>
+            <h2>{{ material.ready_quantity }}</h2>
+        </div>
+    </div>
+
+    <h3>Shipment History</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Dispatch Number</th>
+                    <th>Dispatch Date</th>
+                    <th>Quantity</th>
+                    <th>Delivery Challan</th>
+                    <th>Vehicle Number</th>
+                    <th>Transporter</th>
+                    <th>LR Number</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for dispatch in dispatches %}
+                <tr>
+                    <td>{{ dispatch.dispatch_number }}</td>
+                    <td>{{ dispatch.dispatch_date|date:"d-m-Y" }}</td>
+                    <td>{{ dispatch.quantity }}</td>
+                    <td>{{ dispatch.delivery_challan_number|default:"-" }}</td>
+                    <td>{{ dispatch.vehicle_number|default:"-" }}</td>
+                    <td>{{ dispatch.transporter_name|default:"-" }}</td>
+                    <td>{{ dispatch.lr_number|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty">
+                        No dispatch history for this material.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p style="margin-top: 20px;">
+        <a href="{% url 'dispatch_list' %}">← Back to Dispatch Register</a>
+    </p>
+
+</div>
+</body>
+</html>

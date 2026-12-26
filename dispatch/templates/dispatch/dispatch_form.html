@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaT-AI | {{ title }}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #263238;
+        }
+        .header {
+            background: #172b4d;
+            color: white;
+            padding: 20px 30px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .form-card {
+            background: white;
+            padding: 28px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+        .field { margin-bottom: 18px; }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd3dc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        textarea { resize: vertical; }
+        .error {
+            color: #b42318;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .non-field-errors {
+            background: #fef3f2;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 18px;
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        button, .cancel {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        button {
+            background: #1769aa;
+            color: white;
+        }
+        .cancel {
+            background: #e5e7eb;
+            color: #263238;
+        }
+        .help {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>MaT-AI | Dispatch Management</h2>
+</div>
+
+<div class="container">
+    <div class="form-card">
+        <h2>{{ title }}</h2>
+        <p>Enter shipment details below.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="non-field-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="help">{{ field.help_text }}</div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="actions">
+                <button type="submit">Save Dispatch</button>
+                <a class="cancel" href="{% url 'dispatch_list' %}">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

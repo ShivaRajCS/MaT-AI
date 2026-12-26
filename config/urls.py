@@ -19,6 +19,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.urls import path, include
+from django.urls import path, include
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -27,5 +28,7 @@ urlpatterns = [
     path("accounts/", include("django.contrib.auth.urls")),
     path("projects/", include("projects.urls")),
     path("materials/", include("materials.urls")),
+    path("dispatch/", include("dispatch.urls")),
+
     
 ]
